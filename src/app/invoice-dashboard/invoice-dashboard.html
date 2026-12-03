@@ -10,7 +10,7 @@
         <label satLabel for="date-range" class="text-sm font-medium">Date range</label>
         <p-datepicker
           satDatePicker
-          status="neutral"
+          status="info"
           inputId="date-range"
           selectionMode="range"
           dateFormat="mm/dd/yy"
@@ -24,7 +24,7 @@
         <label satLabel id="vendor-label" for="vendor" class="text-sm font-medium">Vendor</label>
         <p-select
           satSelect
-          status="neutral"
+          status="info"
           inputId="vendor"
           ariaLabelledBy="vendor-label"
           placeholder="All vendors"
@@ -38,7 +38,7 @@
         <label satLabel for="status" class="text-sm font-medium">Status</label>
         <p-multiselect
           satMultiSelect
-          status="neutral"
+          status="info"
           inputId="status"
           placeholder="All statuses"
           fluid
@@ -48,7 +48,7 @@
       </div>
       <div class="flex min-w-56 flex-1 flex-col gap-2">
         <label satLabel for="search" class="text-sm font-medium">Search</label>
-        <input satInputText status="neutral" id="search" placeholder="Search invoice #" class="w-full" [formField]="filterForm.search" />
+        <input satInputText status="info" id="search" placeholder="Search invoice #" class="w-full" [formField]="filterForm.search" />
       </div>
       <div class="flex gap-2">
         <p-button type="submit" label="Apply" />
