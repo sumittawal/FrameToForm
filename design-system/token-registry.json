@@ -1,7 +1,7 @@
 {
   "rule": "Use a sat-prime token when one exists, otherwise a PrimeNG Aura token (semantic before primitive). Never raw hex colours in app templates or styles. Status-dot colours come from the component's status input, never set by hand.",
   "versions": {
-    "sat-prime": "0.1.0",
+    "sat-prime": "0.2.0",
     "preset": "satPreset = definePreset(Aura, …)"
   },
   "figmaNote": "Read from the kit's Variables panel in the browser on 2026-12-03. Full list: Figma → Variables → export collections as JSON (Figma's built-in export).",

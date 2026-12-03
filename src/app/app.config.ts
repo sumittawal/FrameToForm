@@ -2,7 +2,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter } from '@angular/router';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
-import { satPreset } from 'sat-prime/theme';
+import { satPreset } from 'sat-prime';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {

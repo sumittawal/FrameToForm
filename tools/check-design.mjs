@@ -45,6 +45,11 @@ for (const file of files(target)) {
     }
   }
 
+  if (file.endsWith('.ts')) {
+    for (const m of text.matchAll(/from\s+['"](sat-prime\/(?:ui|theme))['"]/g))
+      report(file, text, m.index, `import from '${m[1]}' → use the root entry 'sat-prime'`);
+  }
+
   if (file.endsWith('.ts') && !file.endsWith('app.config.ts')) {
     for (const r of tsRules) {
       for (const m of text.matchAll(new RegExp(`inject\\(\\s*${r.ts}\\b`, 'g')))

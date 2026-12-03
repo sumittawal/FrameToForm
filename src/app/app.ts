@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ConfirmDialog } from 'primeng/confirmdialog';
 import { Toast } from 'primeng/toast';
-import { SatConfirmDialog, SatToastMessage } from 'sat-prime/ui';
+import { SatConfirmDialog, SatToastMessage } from 'sat-prime';
 
 @Component({
   imports: [RouterOutlet, ConfirmDialog, Toast, SatConfirmDialog, SatToastMessage],

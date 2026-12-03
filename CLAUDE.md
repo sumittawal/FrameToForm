@@ -56,6 +56,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Always use a sat-prime component, directive or service when one exists; use PrimeNG only when sat-prime has no equivalent. This applies to Figma designs (use the kit's SatPrime extensions variant) and to code.
 - `design-system/component-registry.json` is the source of truth for which sat-prime piece replaces which PrimeNG one; `design-system/token-registry.json` does the same for tokens (`--sat-*` first, then PrimeNG `--p-*`, never raw hex).
 - sat-prime extends PrimeNG through attributes, so use it as `<p-select satSelect>`, `<input satInputText>`, not as new tags.
+- Import every sat-prime piece from the root entry: `import { SatSelect, provideSatUI } from 'sat-prime';`.
 - `npm run check:design` enforces both registries and blocks `npm test` on violations. When sat-prime gains a component, add it to the registry in the same change.
 
 ## Services

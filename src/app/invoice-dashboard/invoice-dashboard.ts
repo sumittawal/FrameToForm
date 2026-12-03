@@ -8,7 +8,7 @@ import { MultiSelect } from 'primeng/multiselect';
 import { Select } from 'primeng/select';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
-import { SatDatePicker, SatInputText, SatLabel, SatMultiSelect, SatSelect } from 'sat-prime/ui';
+import { SatDatePicker, SatInputText, SatLabel, SatMultiSelect, SatSelect } from 'sat-prime';
 import { filterInvoices, INVOICE_STATUSES, InvoiceFilters, InvoiceStatus, STATUS_SEVERITY } from './invoice';
 import { DEFAULT_FILTERS, MOCK_INVOICES, MOCK_KPIS, MOCK_VENDORS } from './invoice-mock-data';
 

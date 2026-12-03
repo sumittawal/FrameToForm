@@ -24,7 +24,7 @@
     "primeicons": "^8.1.0",
     "primeng": "^22.1.6",
     "rxjs": "~7.8.0",
-    "sat-prime": "github:sumittawal/sat-prime#dist-v0.1.0",
+    "sat-prime": "git+https://github.com/sumittawal/sat-prime.git#c811764f68e0f6a3e3317258e4699a7b3f72625d",
     "tslib": "^2.3.0"
   },
   "devDependencies": {

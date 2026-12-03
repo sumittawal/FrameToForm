@@ -35,7 +35,7 @@ test('flags PrimeNG where sat-prime exists, foreign tokens and raw hex', () => {
 <input pInputText id="a" />
 <p-password />
 <div style="color: #ff0000; margin: var(--my-gap)"></div>`,
-    'bad.ts': `const c = inject(ConfirmationService);\nconst t = inject(MessageService);`,
+    'bad.ts': `import { SatSelect } from 'sat-prime/ui';\nconst c = inject(ConfirmationService);\nconst t = inject(MessageService);`,
   });
   assert.equal(code, 1);
   for (const expected of [
@@ -48,6 +48,7 @@ test('flags PrimeNG where sat-prime exists, foreign tokens and raw hex', () => {
     '--my-gap is not a sat-prime',
     'inject(ConfirmationService) → use SatConfirmation',
     'inject(MessageService) → use SatToastService',
+    "import from 'sat-prime/ui' → use the root entry 'sat-prime'",
   ])
     assert.ok(out.includes(expected), `missing: ${expected}\n${out}`);
 });

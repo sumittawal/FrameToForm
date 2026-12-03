@@ -1,7 +1,7 @@
 {
   "rule": "Use the sat-prime component, directive or service whenever one exists (in Figma: the kit's SatPrime extensions variant; in code: the satPrime entry). Use PrimeNG only for entries whose satPrime is null.",
   "versions": {
-    "sat-prime": "0.1.0",
+    "sat-prime": "0.2.0",
     "primeng": "22.1.6",
     "theme": "Aura (satPreset)"
   },
@@ -17,7 +17,7 @@
       },
       "satPrime": {
         "name": "SatInputText",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<input satInputText status=\"neutral\" />"
       },
       "primeng": {
@@ -39,7 +39,7 @@
       },
       "satPrime": {
         "name": "SatTextarea",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<textarea satTextarea status=\"neutral\"></textarea>"
       },
       "primeng": {
@@ -61,7 +61,7 @@
       },
       "satPrime": {
         "name": "SatPassword",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<input type=\"password\" satPassword status=\"neutral\" />"
       },
       "primeng": {
@@ -90,7 +90,7 @@
       },
       "satPrime": {
         "name": "SatInputMask",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<input satInputMask mask=\"99-999\" status=\"neutral\" />"
       },
       "primeng": {
@@ -124,7 +124,7 @@
       },
       "satPrime": {
         "name": "SatSelect",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<p-select satSelect status=\"neutral\" />"
       },
       "primeng": {
@@ -145,7 +145,7 @@
       },
       "satPrime": {
         "name": "SatMultiSelect",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<p-multiselect satMultiSelect status=\"neutral\" />"
       },
       "primeng": {
@@ -172,7 +172,7 @@
       },
       "satPrime": {
         "name": "SatAutoComplete",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<p-autocomplete satAutoComplete status=\"neutral\" />"
       },
       "primeng": {
@@ -199,7 +199,7 @@
       },
       "satPrime": {
         "name": "SatDatePicker",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<p-datepicker satDatePicker status=\"neutral\" />"
       },
       "primeng": {
@@ -243,7 +243,7 @@
       },
       "satPrime": {
         "name": "SatInputNumber",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<p-inputnumber satInputNumber status=\"neutral\" />"
       },
       "primeng": {
@@ -270,7 +270,7 @@
       },
       "satPrime": {
         "name": "SatCascadeSelect",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<p-cascadeselect satCascadeSelect status=\"neutral\" />"
       },
       "primeng": {
@@ -297,7 +297,7 @@
       },
       "satPrime": {
         "name": "SatTreeSelect",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<p-treeselect satTreeSelect status=\"neutral\" />"
       },
       "primeng": {
@@ -324,7 +324,7 @@
       },
       "satPrime": {
         "name": "SatLabel",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<label satLabel for=\"id\">Text</label> (add [dot]=\"true\" dotTone=\"…\" for a dot on the label)"
       },
       "primeng": null,
@@ -338,7 +338,7 @@
       "figma": null,
       "satPrime": {
         "name": "SatConfirmDialog + SatConfirmation",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<p-confirmdialog satConfirmDialog />; inject(SatConfirmation).danger({...})"
       },
       "primeng": {
@@ -367,7 +367,7 @@
       },
       "satPrime": {
         "name": "SatToastMessage + SatToastService",
-        "import": "sat-prime/ui",
+        "import": "sat-prime",
         "usage": "<p-toast><ng-template #message let-message><sat-toast-message [message]=\"message\" /></ng-template></p-toast>; inject(SatToastService).success(...)"
       },
       "primeng": {
@@ -474,5 +474,6 @@
     },
     "toggle": "Show status",
     "code": "status input (SatDotTone); Scheme follows the app theme, not an input"
-  }
+  },
+  "importNote": "Import every sat-prime piece from the root entry 'sat-prime' (0.2.0+), e.g. import { SatSelect, provideSatUI } from 'sat-prime'. check-design flags 'sat-prime/ui' and 'sat-prime/theme'."
 }
