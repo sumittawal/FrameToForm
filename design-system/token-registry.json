@@ -1,0 +1,161 @@
+{
+  "rule": "Use a sat-prime token when one exists, otherwise a PrimeNG Aura token (semantic before primitive). Never raw hex colours in app templates or styles. Status-dot colours come from the component's status input, never set by hand.",
+  "versions": {
+    "sat-prime": "0.1.0",
+    "preset": "satPreset = definePreset(Aura, …)"
+  },
+  "figmaNote": "Read from the kit's Variables panel in the browser on 2026-12-03. Full list: Figma → Variables → export collections as JSON (Figma's built-in export).",
+  "allowedPrefixes": [
+    "--sat-",
+    "--p-"
+  ],
+  "satPrime": [
+    {
+      "token": "--sat-dot-size",
+      "value": "8px",
+      "source": "sat-prime/ui/shell-tokens.css",
+      "figma": null,
+      "figmaGap": "No Figma variable; kit description states 8px."
+    },
+    {
+      "token": "--sat-field-gap",
+      "value": "0.5rem",
+      "source": "sat-prime/ui/shell-tokens.css",
+      "figma": "sat/field/gap = 8 (Dimension, Aura)"
+    },
+    {
+      "token": "--sat-dot-color",
+      "value": "set by the status input from SAT_DOT_COLORS",
+      "source": "sat-prime/ui",
+      "figma": null,
+      "notes": "Do not set directly."
+    },
+    {
+      "token": "status=success",
+      "value": "light-dark(var(--p-green-500), var(--p-green-400))",
+      "source": "SAT_DOT_COLORS",
+      "figma": "Sat Status Dot · Tone=Success"
+    },
+    {
+      "token": "status=info",
+      "value": "light-dark(var(--p-blue-500), var(--p-blue-400))",
+      "source": "SAT_DOT_COLORS",
+      "figma": "Sat Status Dot · Tone=Info"
+    },
+    {
+      "token": "status=warning",
+      "value": "light-dark(var(--p-amber-500), var(--p-amber-400))",
+      "source": "SAT_DOT_COLORS",
+      "figma": "Sat Status Dot · Tone=Warning"
+    },
+    {
+      "token": "status=neutral",
+      "value": "var(--p-text-muted-color)",
+      "source": "SAT_DOT_COLORS",
+      "figma": "Sat Status Dot · Tone=Neutral"
+    },
+    {
+      "token": "floatlabel label-dot gap",
+      "value": "0.375rem (hard-coded in satPreset)",
+      "source": "satPreset",
+      "figma": "sat/floatlabel/gap = 6 (Dimension, Aura)",
+      "notes": "Matches; sat-prime has no CSS variable for it."
+    }
+  ],
+  "presetOverrides": [
+    {
+      "component": "datatable",
+      "value": "body cell padding-block 6px (default), 10px (lg)",
+      "source": "satPreset"
+    },
+    {
+      "component": "toast",
+      "value": "message border-left-width 3px; countdown ring",
+      "source": "satPreset"
+    },
+    {
+      "component": "confirmdialog",
+      "value": "left-aligned message; tone icon colours",
+      "source": "satPreset"
+    }
+  ],
+  "primeng": [
+    {
+      "token": "--p-surface-50",
+      "use": "page background",
+      "figma": "semantic/surface/50"
+    },
+    {
+      "token": "--p-text-color",
+      "use": "body text",
+      "figma": "semantic/text/color"
+    },
+    {
+      "token": "--p-text-muted-color",
+      "use": "secondary text (subtitles, KPI deltas)",
+      "figma": "semantic/text/muted-color"
+    }
+  ],
+  "primengNote": "shortcut: only the --p-* tokens the app uses are listed; every Aura token is valid under allowedPrefixes and maps by figmaNaming.rule. Import the full list from Figma's JSON variable export if per-token lookup is needed.",
+  "figmaCollections": {
+    "Color Scheme": {
+      "count": 1325,
+      "modes": [
+        "Aura Light",
+        "Aura Dark",
+        "Lara Light",
+        "Lara Dark",
+        "Material Light",
+        "Material Dark",
+        "Nora Light",
+        "Nora Dark"
+      ],
+      "use": "Aura Light",
+      "groups": [
+        "semantic/*",
+        "component/<name>/*"
+      ]
+    },
+    "Dimension": {
+      "count": 1446,
+      "modes": [
+        "Aura",
+        "Lara",
+        "Material",
+        "Nora"
+      ],
+      "use": "Aura",
+      "groups": [
+        "semantic/*",
+        "component/<name>/*",
+        "sat/*"
+      ]
+    },
+    "Primitive": {
+      "count": 248,
+      "groups": [
+        "<color>/<shade> e.g. emerald/500",
+        "border-radius/*"
+      ]
+    }
+  },
+  "figmaNaming": {
+    "rule": "Drop the 'semantic/' or 'component/' prefix, join the rest with '-', prefix '--p-'. sat/* variables map to --sat-* or satPreset values.",
+    "examples": {
+      "semantic/surface/50": "--p-surface-50",
+      "semantic/text/color": "--p-text-color",
+      "semantic/text/muted-color": "--p-text-muted-color",
+      "semantic/primary/500": "--p-primary-500",
+      "semantic/form-field/padding-x": "--p-form-field-padding-x",
+      "component/button/primary/background": "--p-button-primary-background",
+      "emerald/500": "--p-emerald-500"
+    },
+    "verified": [
+      "semantic/surface/50 (dashboard frame fill)",
+      "semantic/text/color = surface/700",
+      "semantic/text/muted-color = surface/500",
+      "semantic/primary/500 = emerald/500"
+    ],
+    "unverified": "component/* and Primitive examples follow the same pattern but were not opened."
+  }
+}

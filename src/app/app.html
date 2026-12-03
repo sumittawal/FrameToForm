@@ -1,0 +1,8 @@
+<router-outlet />
+
+<p-confirmdialog satConfirmDialog />
+<p-toast>
+  <ng-template #message let-message>
+    <sat-toast-message [message]="message" />
+  </ng-template>
+</p-toast>

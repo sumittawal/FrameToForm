@@ -1,0 +1,119 @@
+<main class="flex min-h-screen flex-col gap-4 bg-(--p-surface-50) p-6 text-(--p-text-color)">
+  <header>
+    <h1 class="text-lg font-semibold">Invoice processing</h1>
+    <p class="text-sm text-(--p-text-muted-color)">Last 30 days</p>
+  </header>
+
+  <p-card>
+    <form class="flex flex-wrap items-end gap-4" aria-label="Invoice filters" (submit)="apply($event)">
+      <div class="flex w-64 flex-col gap-2">
+        <label satLabel for="date-range" class="text-sm font-medium">Date range</label>
+        <p-datepicker
+          satDatePicker
+          status="neutral"
+          inputId="date-range"
+          selectionMode="range"
+          dateFormat="mm/dd/yy"
+          showIcon
+          iconDisplay="input"
+          fluid
+          [formField]="filterForm.dateRange"
+        />
+      </div>
+      <div class="flex w-56 flex-col gap-2">
+        <label satLabel id="vendor-label" for="vendor" class="text-sm font-medium">Vendor</label>
+        <p-select
+          satSelect
+          status="neutral"
+          inputId="vendor"
+          ariaLabelledBy="vendor-label"
+          placeholder="All vendors"
+          showClear
+          fluid
+          [options]="vendors"
+          [formField]="filterForm.vendor"
+        />
+      </div>
+      <div class="flex w-56 flex-col gap-2">
+        <label satLabel for="status" class="text-sm font-medium">Status</label>
+        <p-multiselect
+          satMultiSelect
+          status="neutral"
+          inputId="status"
+          placeholder="All statuses"
+          fluid
+          [options]="statuses"
+          [formField]="filterForm.statuses"
+        />
+      </div>
+      <div class="flex min-w-56 flex-1 flex-col gap-2">
+        <label satLabel for="search" class="text-sm font-medium">Search</label>
+        <input satInputText status="neutral" id="search" placeholder="Search invoice #" class="w-full" [formField]="filterForm.search" />
+      </div>
+      <div class="flex gap-2">
+        <p-button type="submit" label="Apply" />
+        <p-button type="button" label="Reset" severity="secondary" text (onClick)="reset()" />
+      </div>
+    </form>
+  </p-card>
+
+  <section class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4" aria-label="Key metrics">
+    <p-card>
+      <h2 class="font-medium">Invoices processed</h2>
+      <p class="mt-1 text-sm text-(--p-text-muted-color)">{{ kpis.processedChange }}</p>
+      <p class="mt-2 text-2xl">{{ kpis.processed | number }}</p>
+    </p-card>
+    <p-card>
+      <h2 class="font-medium">Pending approval</h2>
+      <p class="mt-2 text-2xl">{{ kpis.pendingApproval | number }}</p>
+    </p-card>
+    <p-card>
+      <h2 class="font-medium">Exceptions</h2>
+      <p class="mt-2 text-2xl">{{ kpis.exceptions | number }}</p>
+    </p-card>
+    <p-card>
+      <h2 class="font-medium">Total amount processed</h2>
+      <p class="mt-2 text-2xl">{{ kpis.totalAmount | currency: 'USD' }}</p>
+    </p-card>
+  </section>
+
+  <p-card>
+    <h2 id="recent-invoices" class="mb-3 font-medium">Recent invoices</h2>
+    <p-table
+      [value]="invoices()"
+      [paginator]="true"
+      [rows]="10"
+      sortField="invoiceDate"
+      [sortOrder]="-1"
+      dataKey="number"
+      [tableStyle]="{ 'min-width': '50rem' }"
+      ariaLabelledBy="recent-invoices"
+    >
+      <ng-template #header>
+        <tr>
+          <th pSortableColumn="number">Invoice # <p-sort-icon field="number" /></th>
+          <th pSortableColumn="vendor">Vendor <p-sort-icon field="vendor" /></th>
+          <th pSortableColumn="invoiceDate">Invoice date <p-sort-icon field="invoiceDate" /></th>
+          <th pSortableColumn="dueDate">Due date <p-sort-icon field="dueDate" /></th>
+          <th pSortableColumn="amount" class="text-right">Amount (USD) <p-sort-icon field="amount" /></th>
+          <th pSortableColumn="status">Status <p-sort-icon field="status" /></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-invoice>
+        <tr>
+          <td>{{ invoice.number }}</td>
+          <td>{{ invoice.vendor }}</td>
+          <td>{{ invoice.invoiceDate | date: 'MM/dd/yyyy' }}</td>
+          <td>{{ invoice.dueDate | date: 'MM/dd/yyyy' }}</td>
+          <td class="text-right">{{ invoice.amount | currency: 'USD' }}</td>
+          <td><p-tag [value]="invoice.status" [severity]="severityOf(invoice.status)" /></td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="6">No invoices match these filters.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</main>

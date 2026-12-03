@@ -1,0 +1,478 @@
+{
+  "rule": "Use the sat-prime component, directive or service whenever one exists (in Figma: the kit's SatPrime extensions variant; in code: the satPrime entry). Use PrimeNG only for entries whose satPrime is null.",
+  "versions": {
+    "sat-prime": "0.1.0",
+    "primeng": "22.1.6",
+    "theme": "Aura (satPreset)"
+  },
+  "figmaNote": "Read from the kit file (eHXiIPeRKwk2Ko8Sdv2e54) in the browser on 2026-12-03. figma.component = component name in the kit; figma.page = kit page holding it and its '<Component> / SatPrime extensions' frame. Status pattern: the base component has boolean 'Show status' and a nested 'Sat Status Dot' instance with Tone (Success|Info|Warning|Neutral) and Scheme (Light|Dark). Map Show status=true + Tone=X to status=\"x\"; Show status=false still uses the sat directive, without status. Property names verified on InputNumber only; other pages were found by searching 'Sat Status Dot' (13 pages).",
+  "enforceNote": "enforce is read by tools/check-design.mjs: every <tag> (only those carrying attr, when given) must carry require. ts entries flag inject(<ts>) in app code.",
+  "components": [
+    {
+      "id": "input-text",
+      "figma": {
+        "component": "InputText",
+        "page": "InputText",
+        "satPrimeExtensions": "InputText / SatPrime extensions"
+      },
+      "satPrime": {
+        "name": "SatInputText",
+        "import": "sat-prime/ui",
+        "usage": "<input satInputText status=\"neutral\" />"
+      },
+      "primeng": {
+        "name": "InputText",
+        "import": "primeng/inputtext"
+      },
+      "enforce": {
+        "tag": "input",
+        "attr": "pInputText",
+        "require": "satInputText"
+      }
+    },
+    {
+      "id": "textarea",
+      "figma": {
+        "component": "Textarea",
+        "page": "Textarea",
+        "satPrimeExtensions": "Textarea / SatPrime extensions"
+      },
+      "satPrime": {
+        "name": "SatTextarea",
+        "import": "sat-prime/ui",
+        "usage": "<textarea satTextarea status=\"neutral\"></textarea>"
+      },
+      "primeng": {
+        "name": "Textarea",
+        "import": "primeng/textarea"
+      },
+      "enforce": {
+        "tag": "textarea",
+        "attr": "pTextarea",
+        "require": "satTextarea"
+      }
+    },
+    {
+      "id": "password",
+      "figma": {
+        "component": "Password",
+        "page": "Password",
+        "satPrimeExtensions": "Password / SatPrime extensions"
+      },
+      "satPrime": {
+        "name": "SatPassword",
+        "import": "sat-prime/ui",
+        "usage": "<input type=\"password\" satPassword status=\"neutral\" />"
+      },
+      "primeng": {
+        "name": "Password",
+        "import": "primeng/password"
+      },
+      "enforce": [
+        {
+          "tag": "input",
+          "attr": "pPassword",
+          "require": "satPassword"
+        },
+        {
+          "tag": "p-password",
+          "forbid": true,
+          "use": "<input satPassword>"
+        }
+      ]
+    },
+    {
+      "id": "input-mask",
+      "figma": {
+        "component": "InputMask",
+        "page": "InputMask",
+        "satPrimeExtensions": "InputMask / SatPrime extensions"
+      },
+      "satPrime": {
+        "name": "SatInputMask",
+        "import": "sat-prime/ui",
+        "usage": "<input satInputMask mask=\"99-999\" status=\"neutral\" />"
+      },
+      "primeng": {
+        "name": "InputMask",
+        "import": "primeng/inputmask"
+      },
+      "enforce": [
+        {
+          "tag": "input",
+          "attr": "pInputMask",
+          "require": "satInputMask"
+        },
+        {
+          "tag": "p-inputmask",
+          "forbid": true,
+          "use": "<input satInputMask>"
+        },
+        {
+          "tag": "p-input-mask",
+          "forbid": true,
+          "use": "<input satInputMask>"
+        }
+      ]
+    },
+    {
+      "id": "select",
+      "figma": {
+        "component": "Select",
+        "page": "Select",
+        "satPrimeExtensions": "Select / SatPrime extensions"
+      },
+      "satPrime": {
+        "name": "SatSelect",
+        "import": "sat-prime/ui",
+        "usage": "<p-select satSelect status=\"neutral\" />"
+      },
+      "primeng": {
+        "name": "Select",
+        "import": "primeng/select"
+      },
+      "enforce": {
+        "tag": "p-select",
+        "require": "satSelect"
+      }
+    },
+    {
+      "id": "multi-select",
+      "figma": {
+        "component": "MultiSelect",
+        "page": "MultiSelect",
+        "satPrimeExtensions": "MultiSelect / SatPrime extensions"
+      },
+      "satPrime": {
+        "name": "SatMultiSelect",
+        "import": "sat-prime/ui",
+        "usage": "<p-multiselect satMultiSelect status=\"neutral\" />"
+      },
+      "primeng": {
+        "name": "MultiSelect",
+        "import": "primeng/multiselect"
+      },
+      "enforce": [
+        {
+          "tag": "p-multiselect",
+          "require": "satMultiSelect"
+        },
+        {
+          "tag": "p-multi-select",
+          "require": "satMultiSelect"
+        }
+      ]
+    },
+    {
+      "id": "auto-complete",
+      "figma": {
+        "component": "AutoComplete",
+        "page": "AutoComplete",
+        "satPrimeExtensions": "AutoComplete / SatPrime extensions"
+      },
+      "satPrime": {
+        "name": "SatAutoComplete",
+        "import": "sat-prime/ui",
+        "usage": "<p-autocomplete satAutoComplete status=\"neutral\" />"
+      },
+      "primeng": {
+        "name": "AutoComplete",
+        "import": "primeng/autocomplete"
+      },
+      "enforce": [
+        {
+          "tag": "p-autocomplete",
+          "require": "satAutoComplete"
+        },
+        {
+          "tag": "p-auto-complete",
+          "require": "satAutoComplete"
+        }
+      ]
+    },
+    {
+      "id": "date-picker",
+      "figma": {
+        "component": "DatePicker",
+        "page": "DatePicker",
+        "satPrimeExtensions": "DatePicker / SatPrime extensions"
+      },
+      "satPrime": {
+        "name": "SatDatePicker",
+        "import": "sat-prime/ui",
+        "usage": "<p-datepicker satDatePicker status=\"neutral\" />"
+      },
+      "primeng": {
+        "name": "DatePicker",
+        "import": "primeng/datepicker"
+      },
+      "enforce": [
+        {
+          "tag": "p-datepicker",
+          "require": "satDatePicker"
+        },
+        {
+          "tag": "p-date-picker",
+          "require": "satDatePicker"
+        }
+      ]
+    },
+    {
+      "id": "input-number",
+      "figma": {
+        "component": "InputNumber",
+        "page": "InputNumber",
+        "satPrimeExtensions": "InputNumber / SatPrime extensions",
+        "node": "2029:2116 (extensions frame)",
+        "properties": {
+          "Layout": [
+            "None",
+            "Stacked",
+            "Horizontal"
+          ],
+          "State": [
+            "Default",
+            "Focus",
+            "Invalid",
+            "Disabled"
+          ],
+          "Value": "text",
+          "Show status": "boolean"
+        },
+        "verified": true
+      },
+      "satPrime": {
+        "name": "SatInputNumber",
+        "import": "sat-prime/ui",
+        "usage": "<p-inputnumber satInputNumber status=\"neutral\" />"
+      },
+      "primeng": {
+        "name": "InputNumber",
+        "import": "primeng/inputnumber"
+      },
+      "enforce": [
+        {
+          "tag": "p-inputnumber",
+          "require": "satInputNumber"
+        },
+        {
+          "tag": "p-input-number",
+          "require": "satInputNumber"
+        }
+      ]
+    },
+    {
+      "id": "cascade-select",
+      "figma": {
+        "component": "CascadeSelect",
+        "page": "CascadeSelect",
+        "satPrimeExtensions": "CascadeSelect / SatPrime extensions"
+      },
+      "satPrime": {
+        "name": "SatCascadeSelect",
+        "import": "sat-prime/ui",
+        "usage": "<p-cascadeselect satCascadeSelect status=\"neutral\" />"
+      },
+      "primeng": {
+        "name": "CascadeSelect",
+        "import": "primeng/cascadeselect"
+      },
+      "enforce": [
+        {
+          "tag": "p-cascadeselect",
+          "require": "satCascadeSelect"
+        },
+        {
+          "tag": "p-cascade-select",
+          "require": "satCascadeSelect"
+        }
+      ]
+    },
+    {
+      "id": "tree-select",
+      "figma": {
+        "component": "TreeSelect",
+        "page": "TreeSelect",
+        "satPrimeExtensions": "TreeSelect / SatPrime extensions"
+      },
+      "satPrime": {
+        "name": "SatTreeSelect",
+        "import": "sat-prime/ui",
+        "usage": "<p-treeselect satTreeSelect status=\"neutral\" />"
+      },
+      "primeng": {
+        "name": "TreeSelect",
+        "import": "primeng/treeselect"
+      },
+      "enforce": [
+        {
+          "tag": "p-treeselect",
+          "require": "satTreeSelect"
+        },
+        {
+          "tag": "p-tree-select",
+          "require": "satTreeSelect"
+        }
+      ]
+    },
+    {
+      "id": "field-label",
+      "figma": {
+        "component": "Label",
+        "page": "Label",
+        "satPrimeExtensions": "Label / SatPrime extensions"
+      },
+      "satPrime": {
+        "name": "SatLabel",
+        "import": "sat-prime/ui",
+        "usage": "<label satLabel for=\"id\">Text</label> (add [dot]=\"true\" dotTone=\"…\" for a dot on the label)"
+      },
+      "primeng": null,
+      "enforce": {
+        "tag": "label",
+        "require": "satLabel"
+      }
+    },
+    {
+      "id": "confirm-dialog",
+      "figma": null,
+      "satPrime": {
+        "name": "SatConfirmDialog + SatConfirmation",
+        "import": "sat-prime/ui",
+        "usage": "<p-confirmdialog satConfirmDialog />; inject(SatConfirmation).danger({...})"
+      },
+      "primeng": {
+        "name": "ConfirmDialog + ConfirmationService",
+        "import": "primeng/confirmdialog"
+      },
+      "enforce": [
+        {
+          "tag": "p-confirmdialog",
+          "require": "satConfirmDialog"
+        },
+        {
+          "ts": "ConfirmationService",
+          "use": "SatConfirmation"
+        }
+      ],
+      "figmaGap": "No SatPrime design found in the kit (searched 'SatPrime' and 'Sat Status Dot'); code has SatConfirmDialog."
+    },
+    {
+      "id": "toast",
+      "figma": {
+        "component": "Toast",
+        "page": "Toast",
+        "satPrimeExtensions": "SatPrime / Countdown preview",
+        "code": "countdown ring = <sat-toast-message> with data: { countdown: true }"
+      },
+      "satPrime": {
+        "name": "SatToastMessage + SatToastService",
+        "import": "sat-prime/ui",
+        "usage": "<p-toast><ng-template #message let-message><sat-toast-message [message]=\"message\" /></ng-template></p-toast>; inject(SatToastService).success(...)"
+      },
+      "primeng": {
+        "name": "Toast + MessageService",
+        "import": "primeng/toast"
+      },
+      "enforce": {
+        "ts": "MessageService",
+        "use": "SatToastService"
+      }
+    },
+    {
+      "id": "button",
+      "figma": {
+        "component": "Button"
+      },
+      "satPrime": null,
+      "primeng": {
+        "name": "Button",
+        "import": "primeng/button"
+      }
+    },
+    {
+      "id": "card",
+      "figma": {
+        "component": "Card"
+      },
+      "satPrime": null,
+      "primeng": {
+        "name": "Card",
+        "import": "primeng/card"
+      }
+    },
+    {
+      "id": "table",
+      "figma": {
+        "component": "DataTable",
+        "parts": [
+          "DataTable Header Cell",
+          "DataTable Body Cell"
+        ]
+      },
+      "satPrime": null,
+      "primeng": {
+        "name": "TableModule",
+        "import": "primeng/table"
+      },
+      "notes": "Row padding (6px default, 10px lg) comes from satPreset."
+    },
+    {
+      "id": "paginator",
+      "figma": {
+        "component": "Paginator",
+        "parts": [
+          "Paginator Button"
+        ]
+      },
+      "satPrime": null,
+      "primeng": {
+        "name": "Paginator",
+        "import": "primeng/paginator"
+      },
+      "notes": "Prefer p-table [paginator] over a separate p-paginator."
+    },
+    {
+      "id": "tag",
+      "figma": {
+        "component": "Tag"
+      },
+      "satPrime": null,
+      "primeng": {
+        "name": "Tag",
+        "import": "primeng/tag"
+      }
+    },
+    {
+      "id": "float-label",
+      "figma": {
+        "component": "FloatLabel",
+        "page": "FloatLabel",
+        "satPrimeExtensions": "FloatLabel / SatPrime extensions"
+      },
+      "satPrime": null,
+      "primeng": {
+        "name": "FloatLabel",
+        "import": "primeng/floatlabel"
+      },
+      "notes": "satPreset moves the status dot onto the floating label; the kit's FloatLabel extensions show the dot on the label only."
+    }
+  ],
+  "figmaStatusDot": {
+    "component": "Sat Status Dot",
+    "properties": {
+      "Tone": [
+        "Success",
+        "Info",
+        "Warning",
+        "Neutral"
+      ],
+      "Scheme": [
+        "Light",
+        "Dark"
+      ]
+    },
+    "toggle": "Show status",
+    "code": "status input (SatDotTone); Scheme follows the app theme, not an input"
+  }
+}
